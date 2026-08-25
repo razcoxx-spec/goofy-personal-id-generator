@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUMAN ID // OFFICIAL EARTH CITIZEN & VIBE PASS GENERATOR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=JetBrains+Mono:ital,wght@0,400;0,700;0,800;1,400&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&family=VT323&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪪</text></svg>">
+</head>
+<body class="theme-cmiygl-sand texture-paper">
+
+  <!-- Holographic / Ambient Background Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="floating-grid"></div>
+
+  <div class="app-layout">
+
+    <!-- TOP NAV HEADER -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-badge">
+          <span class="badge-icon">🪪</span>
+          <span class="badge-pulse"></span>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title">HUMAN ID GENERATOR</div>
+          <div class="brand-subtitle">PLANET EARTH CITIZEN IDENTIFICATION & VIBE CERTIFICATE // NO CHIP EDITION</div>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <button id="btnRandomizeAll" class="btn-tool btn-random" title="Randomize Entire Human Identity">
+          <span class="icon">🎲</span> <span class="btn-label">Randomize Vibe</span>
+        </button>
+        <button id="btnFlipCardTop" class="btn-tool" title="Flip Card to Other Side (Spacebar)">
+          <span class="icon">🔄</span> <span class="btn-label">Flip Card <kbd>Space</kbd></span>
+        </button>
+        <button id="btnToggleDualMode" class="btn-tool" title="Toggle Side-by-Side Dual View">
+          <span class="icon">📑</span> <span class="btn-label">Dual View</span>
+        </button>
+        <button id="btnToggleAudio" class="btn-tool btn-audio-active" title="Toggle Sound Effects">
+          <span id="audioIcon">🔊</span> <span id="audioLabel">SFX: ON</span>
+        </button>
+        <button id="btnQuickExport" class="btn-tool btn-primary-accent" title="Quick Export Card">
+          <span class="icon">✨</span> <span class="btn-label">Export Pass</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN STUDIO WORKSPACE -->
+    <main class="studio-workspace">
+
+      <!-- ============================================================ -->
+      <!-- LEFT / CENTER: INTERACTIVE 3D STAGE -->
+      <!-- ============================================================ -->
+      <section class="stage-section" id="stageSection">
+        
+        <!-- Stage Controls Bar -->
+        <div class="stage-bar">
+          <div class="stage-view-toggles">
+            <button id="btnViewFront" class="stage-tab active">Front Side</button>
+            <button id="btnStageFlip" class="stage-tab">🔄 Flip (Space)</button>
+            <button id="btnViewBack" class="stage-tab">Back Side</button>
+            <button id="btnViewDual" class="stage-tab">Dual Mode</button>
+          </div>
+          <div class="stage-actions">
+            <button id="btnResetTilt" class="stage-mini-btn" title="Reset 3D Perspective Tilt">📐 Reset Tilt</button>
+            <button id="btnClearStickers" class="stage-mini-btn" title="Clear all stickers from card">🧹 Clear Stickers</button>
+          </div>
+        </div>
+
+        <!-- 3D Viewport -->
+        <div class="stage-viewport" id="stageViewport">
+          
+          <div class="card-3d-wrapper" id="card3DWrapper">
+            <div class="human-card-3d" id="card3D">
+
+              <!-- ==================================================== -->
+              <!-- CARD FRONT FACE -->
+              <!-- ==================================================== -->
+              <div class="card-face card-front" id="cardFront">
+                <div class="card-guilloche-bg"></div>
+                <div class="card-texture-layer"></div>
+                <div class="card-hologram-glint"></div>
+
+                <!-- Card Security Outer Border -->
+                <div class="card-inner-frame">
+
+                  <!-- Front Header Band -->
+                  <div class="front-header-band">
+                    <div class="header-crest">
+                      <div class="crest-symbol">
+                        <svg viewBox="0 0 100 100" class="crest-svg" fill="currentColor">
+                          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4,2"/>
+                          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="2"/>
+                          <ellipse cx="50" cy="50" rx="38" ry="16" fill="none" stroke="currentColor" stroke-width="2"/>
+                          <ellipse cx="50" cy="50" rx="16" ry="38" fill="none" stroke="currentColor" stroke-width="2"/>
+                          <path d="M50 12 L50 88 M12 50 L88 50" stroke="currentColor" stroke-width="2"/>
+                          <text x="50" y="55" font-family="'Archivo Black', sans-serif" font-size="14" text-anchor="middle" fill="currentColor">EARTH</text>
+                        </svg>
+                      </div>
+                      <div class="crest-stars">★★★★★</div>
+                    </div>
+                    <div class="header-titles">
+                      <div class="head-org" id="dispOrgHeader">PLANET EARTH // OFFICIAL HUMAN CITIZEN PASS</div>
+                      <div class="head-sub" id="dispOrgSub">CERTIFIED ORGANIC CONSCIOUSNESS • NO SYNTHETIC CHIP DETECTED</div>
+                    </div>
+                    <div class="header-code-block">
+                      <div class="code-label">SECTOR CODE</div>
+                      <div class="code-val" id="dispSectorCode">SOL-3 / TIER-1</div>
+                    </div>
+                  </div>
+
+                  <!-- Front Main Content Body -->
+                  <div class="front-body-grid">
+
+                    <!-- Left: Photo Studio Frame -->
+                    <div class="photo-column">
+                      <div class="photo-bezel-wrapper">
+                        <!-- Corner photo brackets -->
+                        <div class="photo-corner corner-tl"></div>
+                        <div class="photo-corner corner-tr"></div>
+                        <div class="photo-corner corner-bl"></div>
+                        <div class="photo-corner corner-br"></div>
+                        
+                        <div class="photo-viewport" id="photoViewport">
+                          <img id="dispPhoto" class="card-photo-img filter-vintage" src="" alt="Human Photograph">
+                          <div class="photo-scan-fx"></div>
+                        </div>
+
+                        <!-- Holographic Proof Badge over photo corner -->
+                        <div class="photo-holo-badge" id="dispHoloBadge">
+                          <span class="badge-star">✦</span>
+                          <span class="badge-text">ORGANIC</span>
+                        </div>
+                      </div>
+
+                      <div class="photo-caption" id="dispPhotoCaption">SPECIES: HOMINID (AUTHENTIC)</div>
+                    </div>
+
+                    <!-- Right: Human Data Grid -->
+                    <div class="identity-column">
+                      
+                      <!-- Row 1: Full Name -->
+                      <div class="id-row id-name-row">
+                        <div class="field-label">OFFICIAL HUMAN NAME</div>
+                        <div class="field-value val-name" id="dispName">TYLER C. OKONMA</div>
+                      </div>
+
+                      <!-- Row 2: Alias / Moniker -->
+                      <div class="id-row id-alias-row">
+                        <div class="field-label">KNOWN MONIKER / STREET ALIAS</div>
+                        <div class="field-value val-alias" id="dispAlias">BAUDELAIRE // CHIEF CHILL OFFICER</div>
+                      </div>
+
+                      <!-- Row 3: Species & Braincells -->
+                      <div class="id-row-duo">
+                        <div class="id-row">
+                          <div class="field-label">SPECIES / SUBSPECIES</div>
+                          <div class="field-value" id="dispSpecies">Homo Sapiens Overthinkiensis</div>
+                        </div>
+                        <div class="id-row">
+                          <div class="field-label">BRAINCELL COUNT</div>
+                          <div class="field-value val-highlight" id="dispBraincells">1 (Shared with Cat)</div>
+                        </div>
+                      </div>
+
+                      <!-- Row 4: Spawn Date & Spawn Point -->
+                      <div class="id-row-duo">
+                        <div class="id-row">
+                          <div class="field-label">SPAWN DATE (DOB)</div>
+                          <div class="field-value" id="dispDob">1991-03-06</div>
+                        </div>
+                        <div class="id-row">
+                          <div class="field-label">SPAWN POINT (ORIGIN)</div>
+                          <div class="field-value" id="dispSpawnPoint">Earth, Sector 3A (Bed)</div>
+                        </div>
+                      </div>
+
+                      <!-- Row 5: Vibe & Human Tier -->
+                      <div class="id-row-duo">
+                        <div class="id-row">
+                          <div class="field-label">VIBE CHECK / EMOTIONAL STATUS</div>
+                          <div class="field-value val-vibe" id="dispVibe">99% Vibing / 1% Panic</div>
+                        </div>
+                        <div class="id-row">
+                          <div class="field-label">OFFICIAL STATUS TIER</div>
+                          <div class="field-value" id="dispTier">Certified Living Meatbag</div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <!-- Front Footer: Signature, Seal & Barcode -->
+                  <div class="front-footer-band">
+                    
+                    <!-- Signature Pad Output -->
+                    <div class="footer-sig-box">
+                      <div class="sig-label">HUMAN SIGNATURE (OR DOODLE)</div>
+                      <div class="sig-display-area" id="dispSignatureArea">
+                        <img id="dispSignatureImg" class="sig-img" src="" alt="Signature">
+                        <span id="dispSignatureText" class="sig-text-fallback">Tyler Baudelaire</span>
+                      </div>
+                      <div class="sig-line"></div>
+                    </div>
+
+                    <!-- Official Stamp -->
+                    <div class="footer-stamp-box">
+                      <div class="official-stamp" id="dispStamp">
+                        <div class="stamp-border">
+                          <div class="stamp-inner-text" id="dispStampText">VERIFIED HUMAN</div>
+                          <div class="stamp-sub">100% SILLY</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Human Security Code / Barcode -->
+                    <div class="footer-code-box">
+                      <div class="barcode-graphic" id="dispBarcodeFront">
+                        <!-- Custom CSS/SVG Barcode -->
+                        <div class="barcode-lines">
+                          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                      </div>
+                      <div class="barcode-number" id="dispSerialFront">NO-CHIP-90210-SOL3</div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <!-- Front Draggable Sticker Layer -->
+                <div class="sticker-canvas-layer" id="frontStickerLayer"></div>
+              </div>
+
+              <!-- ==================================================== -->
+              <!-- CARD BACK FACE (GOOFY DOSSIER & VIBE SPECS) -->
+              <!-- ==================================================== -->
+              <div class="card-face card-back" id="cardBack">
+                <div class="card-guilloche-bg"></div>
+                <div class="card-texture-layer"></div>
+                <div class="card-hologram-glint"></div>
+
+                <div class="card-inner-frame">
+
+                  <!-- Back Top Magnetic / Holographic Foil Stripe -->
+                  <div class="back-holo-stripe">
+                    <div class="stripe-pattern"></div>
+                    <div class="stripe-text">PLANET EARTH INTERGALACTIC CUSTOMS & VIBE IMMIGRATION // PROOF OF HUMAN EXISTENCE // DO NOT FOLD OR IMMERSE IN LIQUID</div>
+                  </div>
+
+                  <!-- Back Header -->
+                  <div class="back-header-line">
+                    <span class="sec-tag">CONFIDENTIAL HUMAN DOSSIER</span>
+                    <span class="sec-stars">✦ ✦ ✦</span>
+                    <span class="sec-id" id="dispBackDocId">DOC-ID: HMN-884-ORGANIC</span>
+                  </div>
+
+                  <!-- Back Grid: Goofy Stats & Quirks -->
+                  <div class="back-dossier-grid">
+                    
+                    <div class="dossier-row">
+                      <div class="dossier-label">CERTIFIED SUPERPOWER</div>
+                      <div class="dossier-val" id="dispSuperpower">Can Sleep In Any Posture & Quote Obscure Memes Under Pressure</div>
+                    </div>
+
+                    <div class="dossier-row">
+                      <div class="dossier-label">FATAL KRYPTONITE / WEAKNESS</div>
+                      <div class="dossier-val" id="dispKryptonite">Leaving Bed Before 11 AM & Unexpected Phone Calls</div>
+                    </div>
+
+                    <div class="dossier-duo">
+                      <div class="dossier-row">
+                        <div class="dossier-label">CURRENT HYPERFIXATION</div>
+                        <div class="dossier-val" id="dispHyperfixation">Obscure 2000s R&B & Dinosaurs</div>
+                      </div>
+                      <div class="dossier-row">
+                        <div class="dossier-label">PRIMARY FUEL / LIQUID</div>
+                        <div class="dossier-val" id="dispFuel">Iced Vanilla Oat Latte (Extra Shot)</div>
+                      </div>
+                    </div>
+
+                    <div class="dossier-duo">
+                      <div class="dossier-row">
+                        <div class="dossier-label">DAILY SCREEN TIME</div>
+                        <div class="dossier-val" id="dispScreenTime">12.5 Hours of High-Grade Brainrot</div>
+                      </div>
+                      <div class="dossier-row">
+                        <div class="dossier-label">EMERGENCY CONTACT</div>
+                        <div class="dossier-val" id="dispEmergencyContact">Mom / Nearest Bodega Cat / The Void</div>
+                      </div>
+                    </div>
+
+                    <!-- Return Instructions & Warning Box -->
+                    <div class="dossier-warning-box">
+                      <div class="warning-badge">⚠️ HUMAN CARE & RETURN INSTRUCTIONS:</div>
+                      <div class="warning-text" id="dispWarning">
+                        "If found wandering aimlessly in public, provide a warm snack, direct toward a cozy couch with WiFi, and do not assign complex math tasks. Creature is powered mostly by spite and caffeine."
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Back Footer: Wavy Postal Cancellation & Passport MRZ / Barcode -->
+                  <div class="back-footer-band">
+                    
+                    <div class="back-postal-mark">
+                      <div class="postal-wavy-lines">
+                        <svg viewBox="0 0 140 40" class="wavy-svg">
+                          <path d="M0,20 Q17.5,5 35,20 T70,20 T105,20 T140,20" fill="none" stroke="currentColor" stroke-width="2"/>
+                          <path d="M0,26 Q17.5,11 35,26 T70,26 T105,26 T140,26" fill="none" stroke="currentColor" stroke-width="2"/>
+                          <path d="M0,32 Q17.5,17 35,32 T70,32 T105,32 T140,32" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                      </div>
+                      <div class="postal-stamp-round" id="dispBackPostmark">
+                        <span>PLANET EARTH</span>
+                        <strong>APPROVED</strong>
+                        <span>DEPT OF VIBES</span>
+                      </div>
+                    </div>
+
+                    <div class="back-mrz-box">
+                      <div class="mrz-line" id="dispMrzLine1">I<HUMAN<<OKONMA<<TYLER<<<<<<<<<<<<<<<<<<</div>
+                      <div class="mrz-line" id="dispMrzLine2">9103067M3012314SOL3<<<<<<<<<<<08CHIPLESS</div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <!-- Back Draggable Sticker Layer -->
+                <div class="sticker-canvas-layer" id="backStickerLayer"></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3D Hint / Shortcut Prompt -->
+        <div class="stage-footer-hint">
+          <span>💡 <strong>Tip:</strong> Hover/tilt mouse to see 3D reflections • Press <kbd>Space</kbd> or click to flip • Drag stickers anywhere</span>
+        </div>
+
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- RIGHT: STUDIO CONTROLS & CUSTOMIZER -->
+      <!-- ============================================================ -->
+      <aside class="studio-sidebar" id="studioSidebar">
+        
+        <!-- Sidebar Navigation Tabs -->
+        <div class="studio-tabs-nav">
+          <button class="nav-tab active" data-tab="tabPersona" title="Front Side Identity">
+            <span class="tab-icon">👤</span>
+            <span class="tab-text">Identity</span>
+          </button>
+          <button class="nav-tab" data-tab="tabDossier" title="Back Side Goofy Dossier">
+            <span class="tab-icon">🧠</span>
+            <span class="tab-text">Dossier</span>
+          </button>
+          <button class="nav-tab" data-tab="tabThemes" title="Colors & Textures">
+            <span class="tab-icon">🎨</span>
+            <span class="tab-text">Themes</span>
+          </button>
+          <button class="nav-tab" data-tab="tabPhoto" title="Photo & Avatars">
+            <span class="tab-icon">📸</span>
+            <span class="tab-text">Photo</span>
+          </button>
+          <button class="nav-tab" data-tab="tabStickers" title="Stickers & Stamps">
+            <span class="tab-icon">✨</span>
+            <span class="tab-text">Stickers</span>
+          </button>
+          <button class="nav-tab" data-tab="tabExport" title="Export & Share">
+            <span class="tab-icon">💾</span>
+            <span class="tab-text">Export</span>
+          </button>
+        </div>
+
+        <!-- Tab Content Containers -->
+        <div class="studio-tab-content-wrapper">
+
+          <!-- ========================================================== -->
+          <!-- TAB 1: PERSONA & IDENTITY (FRONT SIDE) -->
+          <!-- ========================================================== -->
+          <div class="tab-pane active" id="tabPersona">
+            
+            <div class="pane-header">
+              <h3>Human Citizen Identity (Front Side)</h3>
+              <p>Basic parameters to certify your organic human existence.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="inputName">Full Human Name</label>
+              <div class="input-with-random">
+                <input type="text" id="inputName" value="Tyler C. Okonma" placeholder="e.g. Alexander V. Chaos">
+                <button class="btn-dice" data-target="name" title="Randomize Name">🎲</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputAlias">Known Moniker / Street Alias</label>
+              <div class="input-with-random">
+                <input type="text" id="inputAlias" value="Baudelaire // Chief Chill Officer" placeholder="e.g. Certified Sleepyhead">
+                <button class="btn-dice" data-target="alias" title="Randomize Alias">🎲</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="inputSpecies">Species / Subspecies</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputSpecies" value="Homo Sapiens Overthinkiensis" placeholder="e.g. Caffeinated Meatbag">
+                  <button class="btn-dice" data-target="species" title="Randomize Species">🎲</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inputBraincells">Braincell Count</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputBraincells" value="1 (Shared with Cat)" placeholder="e.g. 404 Not Found">
+                  <button class="btn-dice" data-target="braincells" title="Randomize Braincells">🎲</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="inputDob">Spawn Date (DOB)</label>
+                <input type="date" id="inputDob" value="1991-03-06">
+              </div>
+              <div class="form-group">
+                <label for="inputSpawnPoint">Spawn Point (Origin)</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputSpawnPoint" value="Earth, Sector 3A (Bed)" placeholder="e.g. Couch Sector 4">
+                  <button class="btn-dice" data-target="spawnPoint" title="Randomize Spawn Point">🎲</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="inputVibe">Vibe Check / Status</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputVibe" value="99% Vibing / 1% Panic" placeholder="e.g. Hungry / Chaotic Good">
+                  <button class="btn-dice" data-target="vibe" title="Randomize Vibe">🎲</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inputTier">Human Classification Tier</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputTier" value="Certified Living Meatbag" placeholder="e.g. Level 7 Daydreamer">
+                  <button class="btn-dice" data-target="tier" title="Randomize Tier">🎲</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stamp & Seal Selector -->
+            <div class="form-group">
+              <label>Official Front Stamp</label>
+              <div class="stamp-chip-grid" id="stampSelector">
+                <button class="stamp-chip active" data-stamp="VERIFIED HUMAN" data-sub="100% SILLY">VERIFIED HUMAN</button>
+                <button class="stamp-chip" data-stamp="100% ORGANIC" data-sub="NO AI DETECTED">100% ORGANIC</button>
+                <button class="stamp-chip" data-stamp="ALIEN APPROVED" data-sub="HARMLESS CREATURE">ALIEN APPROVED</button>
+                <button class="stamp-chip" data-stamp="CHAOTIC GOOD" data-sub="HIGH VIBE LEVEL">CHAOTIC GOOD</button>
+                <button class="stamp-chip" data-stamp="NOT A BOT" data-sub="AUTHENTIC GOOF">NOT A BOT</button>
+                <button class="stamp-chip" data-stamp="EXTREMELY TIRED" data-sub="NEED SLEEP">EXTREMELY TIRED</button>
+              </div>
+            </div>
+
+            <!-- Signature Studio -->
+            <div class="form-group signature-studio-box">
+              <div class="sig-header-controls">
+                <label>Signature Studio</label>
+                <div class="sig-actions">
+                  <button id="btnSigAuto" class="mini-btn">✍️ Auto Cursive</button>
+                  <button id="btnSigClear" class="mini-btn">🗑️ Clear</button>
+                </div>
+              </div>
+              <div class="sig-canvas-wrapper">
+                <canvas id="sigCanvas" width="400" height="120"></canvas>
+                <div class="sig-canvas-hint">Draw your signature with mouse / touch here</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- TAB 2: DOSSIER & QUIRKS (BACK SIDE) -->
+          <!-- ========================================================== -->
+          <div class="tab-pane" id="tabDossier">
+            
+            <div class="pane-header">
+              <h3>Goofy Human Dossier (Back Side)</h3>
+              <p>Hilarious behavioral stats, dietary fuels, and emergency return instructions.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="inputSuperpower">Certified Superpower</label>
+              <div class="input-with-random">
+                <input type="text" id="inputSuperpower" value="Can Sleep In Any Posture & Quote Obscure Memes" placeholder="e.g. Professional Overthinker">
+                <button class="btn-dice" data-target="superpower" title="Randomize Superpower">🎲</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputKryptonite">Fatal Kryptonite / Weakness</label>
+              <div class="input-with-random">
+                <input type="text" id="inputKryptonite" value="Leaving Bed Before 11 AM & Unexpected Phone Calls" placeholder="e.g. Unread Emails">
+                <button class="btn-dice" data-target="kryptonite" title="Randomize Kryptonite">🎲</button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="inputHyperfixation">Current Hyperfixation</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputHyperfixation" value="Obscure 2000s R&B & Dinosaurs" placeholder="e.g. Mechanical Keyboards">
+                  <button class="btn-dice" data-target="hyperfixation" title="Randomize Hyperfixation">🎲</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inputFuel">Primary Fuel / Liquid</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputFuel" value="Iced Vanilla Oat Latte (Extra Shot)" placeholder="e.g. Water & Spite">
+                  <button class="btn-dice" data-target="fuel" title="Randomize Fuel">🎲</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="inputScreenTime">Daily Screen Time</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputScreenTime" value="12.5 Hours of High-Grade Brainrot" placeholder="e.g. Yes">
+                  <button class="btn-dice" data-target="screenTime" title="Randomize Screen Time">🎲</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inputEmergency">Emergency Contact</label>
+                <div class="input-with-random">
+                  <input type="text" id="inputEmergency" value="Mom / Nearest Bodega Cat / The Void" placeholder="e.g. 911 (or Pizza Place)">
+                  <button class="btn-dice" data-target="emergency" title="Randomize Emergency">🎲</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputWarning">Human Warning Label & Return Instructions</label>
+              <div class="input-with-random">
+                <textarea id="inputWarning" rows="3" placeholder="Instructions if creature is lost or behaving strangely...">"If found wandering aimlessly in public, provide a warm snack, direct toward a cozy couch with WiFi, and do not assign complex math tasks. Creature is powered mostly by spite and caffeine."</textarea>
+                <button class="btn-dice" data-target="warning" title="Randomize Warning Label">🎲</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputBarcodeText">Custom Serial / Barcode Text</label>
+              <input type="text" id="inputBarcodeText" value="NO-CHIP-90210-SOL3" placeholder="e.g. HUMAN-404-NO-CHIP">
+            </div>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- TAB 3: THEMES & FINISHES -->
+          <!-- ========================================================== -->
+          <div class="tab-pane" id="tabThemes">
+            
+            <div class="pane-header">
+              <h3>Themes, Color Palettes & Card Textures</h3>
+              <p>Choose from iconic aesthetic colorways or customize your own card texture and palette.</p>
+            </div>
+
+            <!-- Preset Theme Gallery -->
+            <div class="form-group">
+              <label>Preset Aesthetic Themes</label>
+              <div class="theme-preset-grid" id="themePresetGrid">
+                
+                <div class="theme-card active" data-theme="cmiygl-sand">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #e4d7be 50%, #90b8c6 50%);">
+                    <span class="theme-dot" style="background: #a93c2c;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>CMIYGL Pastel Sand</strong>
+                    <span>Tyler Iconic Blue & Cream</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="brat-green">
+                  <div class="theme-preview" style="background: #8ace00;">
+                    <span class="theme-dot" style="background: #000000;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Brat Acid Lime</strong>
+                    <span>Hyper Lime & Punk Black</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="y2k-bubblegum">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #ff71ce 50%, #01cdfe 50%);">
+                    <span class="theme-dot" style="background: #fffb96;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Y2K Bubblegum Pop</strong>
+                    <span>Neon Magenta & Cyber Cyan</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="cosmic-lavender">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #70587c 50%, #c4bbf0 50%);">
+                    <span class="theme-dot" style="background: #fbf579;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Cosmic Lavender</strong>
+                    <span>Deep Stardust & Lilac</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="retro-sunset">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #ee6c4d 50%, #f3c98b 50%);">
+                    <span class="theme-dot" style="background: #293241;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>70s Retro Sunset</strong>
+                    <span>Warm Mustard & Terracotta</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="os-teal">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #008080 50%, #c0c0c0 50%);">
+                    <span class="theme-dot" style="background: #000080;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>90s Desktop OS</strong>
+                    <span>Retro GUI Teal & Gray</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="matcha-sage">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #a3b18a 50%, #dad7cd 50%);">
+                    <span class="theme-dot" style="background: #344e41;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Matcha Botanical</strong>
+                    <span>Forest Sage & Warm Cream</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="hologram-noir">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #111116 50%, #2a2a38 50%);">
+                    <span class="theme-dot" style="background: #ff007f;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Midnight Chrome</strong>
+                    <span>Obsidian & Chromatic Foil</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="lemon-sky">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #fff3b0 50%, #9bf6ff 50%);">
+                    <span class="theme-dot" style="background: #e36414;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Lemon Sky</strong>
+                    <span>Butter Yellow & Crisp Sky</span>
+                  </div>
+                </div>
+
+                <div class="theme-card" data-theme="cherry-cola">
+                  <div class="theme-preview" style="background: linear-gradient(135deg, #590d22 50%, #ffccd5 50%);">
+                    <span class="theme-dot" style="background: #c9184a;"></span>
+                  </div>
+                  <div class="theme-meta">
+                    <strong>Cherry Cola</strong>
+                    <span>Deep Burgundy & Blush Pink</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Card Texture Finish Selector -->
+            <div class="form-group">
+              <label>Tactile Card Texture Finish</label>
+              <div class="texture-chip-grid" id="textureSelector">
+                <button class="texture-chip active" data-texture="paper">📜 Vintage Cardstock</button>
+                <button class="texture-chip" data-texture="leather">🧳 Passport Leatherette</button>
+                <button class="texture-chip" data-texture="hologram">✨ Rainbow Holographic</button>
+                <button class="texture-chip" data-texture="halftone">🏁 Retro Halftone Dots</button>
+                <button class="texture-chip" data-texture="smooth">🪞 Modern Ultra-Smooth</button>
+              </div>
+            </div>
+
+            <!-- Custom Color Pickers Accordion -->
+            <details class="custom-colors-details">
+              <summary>🎨 Fine-Tune Custom Colors</summary>
+              <div class="custom-colors-grid">
+                <div class="color-picker-item">
+                  <label for="colorCardBase">Card Base Color</label>
+                  <input type="color" id="colorCardBase" value="#e4d7be">
+                </div>
+                <div class="color-picker-item">
+                  <label for="colorCardAccent">Accent / Header</label>
+                  <input type="color" id="colorCardAccent" value="#90b8c6">
+                </div>
+                <div class="color-picker-item">
+                  <label for="colorCardText">Text / Ink Color</label>
+                  <input type="color" id="colorCardText" value="#1c1917">
+                </div>
+                <div class="color-picker-item">
+                  <label for="colorCardStamp">Stamp & Badge Color</label>
+                  <input type="color" id="colorCardStamp" value="#a93c2c">
+                </div>
+              </div>
+            </details>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- TAB 4: PHOTO & AVATARS -->
+          <!-- ========================================================== -->
+          <div class="tab-pane" id="tabPhoto">
+            
+            <div class="pane-header">
+              <h3>Photo Studio & Goofy Avatars</h3>
+              <p>Upload your own mugshot or choose from built-in quirky illustrated characters.</p>
+            </div>
+
+            <!-- Photo Upload Area -->
+            <div class="photo-upload-dropzone" id="photoDropzone">
+              <input type="file" id="inputPhotoFile" accept="image/*" class="file-input-hidden">
+              <div class="dropzone-content">
+                <span class="upload-icon">📸</span>
+                <strong>Click to Upload Your Photo</strong>
+                <span>or drag and drop here (JPG, PNG, WebP)</span>
+              </div>
+            </div>
+
+            <!-- Photo Adjustments (Zoom & Pan) -->
+            <div class="photo-adjust-controls">
+              <div class="form-group">
+                <div class="range-header">
+                  <label for="sliderPhotoZoom">Photo Zoom</label>
+                  <span id="lblZoomVal">100%</span>
+                </div>
+                <input type="range" id="sliderPhotoZoom" min="50" max="250" value="100">
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="sliderPanX">Pan Horizontal</label>
+                  <input type="range" id="sliderPanX" min="-100" max="100" value="0">
+                </div>
+                <div class="form-group">
+                  <label for="sliderPanY">Pan Vertical</label>
+                  <input type="range" id="sliderPanY" min="-100" max="100" value="0">
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Filter Effects -->
+            <div class="form-group">
+              <label>Vintage & Pop Photo Filters</label>
+              <div class="filter-chip-grid" id="filterSelector">
+                <button class="filter-chip active" data-filter="vintage">🎞️ Vintage Grain</button>
+                <button class="filter-chip" data-filter="polaroid">📷 Retro Polaroid</button>
+                <button class="filter-chip" data-filter="camcorder">📼 90s Camcorder</button>
+                <button class="filter-chip" data-filter="cyber">🔮 Cyber Glow</button>
+                <button class="filter-chip" data-filter="brat">🧪 Brat Acid</button>
+                <button class="filter-chip" data-filter="noir">🎬 Film Noir B&W</button>
+                <button class="filter-chip" data-filter="halftone">📰 Newsprint Dots</button>
+                <button class="filter-chip" data-filter="clean">✨ Clean Natural</button>
+              </div>
+            </div>
+
+            <!-- Preset Goofy Avatars -->
+            <div class="form-group">
+              <label>Or Choose a Goofy Avatar Preset</label>
+              <div class="avatar-preset-grid" id="avatarPresetGrid">
+                <!-- Injected via JavaScript with cool SVG characters -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- TAB 5: STICKERS & STAMPS -->
+          <!-- ========================================================== -->
+          <div class="tab-pane" id="tabStickers">
+            
+            <div class="pane-header">
+              <h3>Funky Stickers & Badges</h3>
+              <p>Click any sticker to slap it onto the card! Drag to position, pinch/scroll to scale.</p>
+            </div>
+
+            <div class="sticker-target-selector">
+              <span>Apply Stickers to:</span>
+              <div class="pill-toggle">
+                <button class="pill-btn active" id="btnStickerTargetFront">Front Side</button>
+                <button class="pill-btn" id="btnStickerTargetBack">Back Side</button>
+              </div>
+            </div>
+
+            <div class="sticker-tray-grid" id="stickerTray">
+              <!-- Sticker items generated via JS -->
+            </div>
+
+            <div class="sticker-controls-box">
+              <div class="sticker-guide">
+                <strong>Sticker Controls:</strong>
+                <ul>
+                  <li>👆 Click & drag stickers on card to move</li>
+                  <li>🔄 Click sticker to cycle rotation / scale</li>
+                  <li>❌ Double click sticker to remove it</li>
+                </ul>
+              </div>
+              <button id="btnClearStickersTab" class="btn-tool btn-danger-soft">🧹 Clear All Stickers</button>
+            </div>
+
+          </div>
+
+          <!-- ========================================================== -->
+          <!-- TAB 6: EXPORT & SHARE -->
+          <!-- ========================================================== -->
+          <div class="tab-pane" id="tabExport">
+            
+            <div class="pane-header">
+              <h3>Export High-Resolution Pass</h3>
+              <p>Generate high-DPI crystal-clear PNG images ready for social media, wallet printing, or sharing.</p>
+            </div>
+
+            <div class="export-actions-list">
+              
+              <div class="export-card-action">
+                <div class="export-info">
+                  <strong>Combined Dual-Pass Sheet (Recommended)</strong>
+                  <span>Both Front and Back cards arranged on a stylish poster background (2400 × 1600 px)</span>
+                </div>
+                <button id="btnExportDual" class="btn-export-primary">
+                  <span>📥</span> Download Dual Pass (PNG)
+                </button>
+              </div>
+
+              <div class="export-card-action">
+                <div class="export-info">
+                  <strong>Front Side Pass Only</strong>
+                  <span>High-resolution crisp front identification card (1600 × 1000 px)</span>
+                </div>
+                <button id="btnExportFront" class="btn-export-secondary">
+                  <span>🪪</span> Download Front Side (PNG)
+                </button>
+              </div>
+
+              <div class="export-card-action">
+                <div class="export-info">
+                  <strong>Back Side Dossier Only</strong>
+                  <span>High-resolution detailed backside vibe dossier (1600 × 1000 px)</span>
+                </div>
+                <button id="btnExportBack" class="btn-export-secondary">
+                  <span>🧠</span> Download Back Side (PNG)
+                </button>
+              </div>
+
+              <div class="export-card-action">
+                <div class="export-info">
+                  <strong>Copy Image to Clipboard</strong>
+                  <span>Instant paste into Discord, Twitter/X, iMessage or Instagram</span>
+                </div>
+                <button id="btnClipboardCopy" class="btn-export-secondary">
+                  <span>📋</span> Copy Dual Pass to Clipboard
+                </button>
+              </div>
+
+              <div class="export-card-action">
+                <div class="export-info">
+                  <strong>Print-Ready Card Sheet</strong>
+                  <span>Opens standard browser print dialog scaled to physical ID card dimensions</span>
+                </div>
+                <button id="btnPrintCard" class="btn-export-secondary">
+                  <span>🖨️</span> Print Human ID Pass
+                </button>
+              </div>
+
+            </div>
+
+            <div class="export-status-indicator" id="exportStatus">
+              <span class="status-icon">⚡</span>
+              <span class="status-msg">Export engine ready. OffscreenCanvas High-DPI 3x enabled.</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hidden Canvas for Offscreen Rendering -->
+  <canvas id="exportCanvas" style="display: none;"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
